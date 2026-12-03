@@ -54,29 +54,34 @@ export default function AdminEquipos() {
       {/* Formulario nuevo equipo */}
       <form onSubmit={handleSubmit} className="card space-y-3">
         <p className="font-semibold text-sm text-gray-300">Añadir equipo</p>
-        <div className="flex gap-2">
-          <input
-            className="input flex-1"
-            placeholder="Nombre del equipo *"
-            value={nombre}
-            onChange={e => setNombre(e.target.value)}
-            required
-          />
-          <input
-            className="input w-32"
-            placeholder="Cód. equipo"
-            value={codEquipo}
-            onChange={e => setCodEquipo(e.target.value)}
-          />
+        <div className="flex gap-2 items-end">
+          <div className="flex-1">
+            <label htmlFor="equipo-nombre" className="block text-xs text-gray-400 mb-1">Nombre</label>
+            <input
+              id="equipo-nombre"
+              className="input"
+              value={nombre}
+              onChange={e => setNombre(e.target.value)}
+              required
+            />
+          </div>
+          <div className="w-40">
+            <label htmlFor="equipo-cod" className="block text-xs text-gray-400 mb-1">Código asturfutbol.es (opcional)</label>
+            <input
+              id="equipo-cod"
+              className="input"
+              value={codEquipo}
+              onChange={e => setCodEquipo(e.target.value)}
+            />
+          </div>
           <button
             type="submit"
             className="btn-primario"
             disabled={guardando || !nombre.trim()}
           >
-            {guardando ? '...' : 'Añadir'}
+            {guardando ? '…' : 'Añadir'}
           </button>
         </div>
-        <p className="text-xs text-gray-500">El código de equipo es opcional (ID de asturfutbol.es).</p>
       </form>
 
       {/* Lista de equipos */}

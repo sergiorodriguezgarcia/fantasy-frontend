@@ -71,6 +71,7 @@ export default function PlantillaRealModal({ equipo, onClose }) {
             </div>
             <button
               onClick={onClose}
+              aria-label="Cerrar"
               className="text-gray-500 hover:text-white transition-colors text-xl leading-none ml-4 shrink-0"
             >
               ✕
@@ -89,7 +90,7 @@ export default function PlantillaRealModal({ equipo, onClose }) {
                 <div className="p-4 space-y-4">
                   {grupos.map(g => (
                     <div key={g.pos ?? 'sin-pos'}>
-                      <p className="text-xs text-gray-500 font-semibold uppercase tracking-wide mb-1">
+                      <p className="text-xs text-gray-400 font-semibold mb-1">
                         {g.titulo} <span className="font-normal">({g.jugadores.length})</span>
                       </p>
                       <ul className="divide-y divide-gray-800">

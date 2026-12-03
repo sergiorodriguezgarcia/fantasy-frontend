@@ -107,7 +107,7 @@ export default function AdminJugadores() {
       <div className="flex justify-between items-center">
         <h1 className="font-bold text-xl">Jugadores</h1>
         <button onClick={importarJSON} className="btn-secondary text-sm">
-          📥 JSON
+          Importar JSON
         </button>
       </div>
 
@@ -125,10 +125,11 @@ export default function AdminJugadores() {
       <form onSubmit={crearJugador} className="card space-y-2">
         <p className="font-semibold text-sm text-gray-300">Añadir jugador</p>
 
+        <label htmlFor="jugador-nombre" className="block text-xs text-gray-400">Nombre</label>
         <input
+          id="jugador-nombre"
           ref={nombreRef}
           className="input w-full"
-          placeholder="Nombre del jugador *"
           value={nuevo.nombre}
           onChange={e => setNuevo(p => ({ ...p, nombre: e.target.value }))}
           required
@@ -176,7 +177,7 @@ export default function AdminJugadores() {
               : 'bg-gray-800 text-gray-600 cursor-not-allowed'
           }`}
         >
-          {guardando ? 'Guardando...' : '+ Añadir jugador'}
+          {guardando ? 'Guardando…' : '+ Añadir jugador'}
         </button>
       </form>
 

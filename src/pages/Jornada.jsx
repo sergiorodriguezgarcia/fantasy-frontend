@@ -76,7 +76,7 @@ export default function Jornada() {
         <>
           {/* Tabs */}
           <div className="flex gap-2 border-b border-gray-800">
-            {[['global', '📊 Todos'], ['mio', '👕 Mi equipo']].map(([key, label]) => (
+            {[['global', 'Todos'], ['mio', 'Mi equipo']].map(([key, label]) => (
               <button
                 key={key}
                 onClick={() => setTab(key)}

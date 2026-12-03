@@ -32,22 +32,23 @@ export default function Registro() {
         </h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Nombre</label>
-            <input className="input" type="text" value={form.nombre}
+            <label htmlFor="registro-nombre" className="block text-sm text-gray-400 mb-1">Nombre</label>
+            <input id="registro-nombre" className="input" type="text" value={form.nombre}
               onChange={e => setForm(f => ({ ...f, nombre: e.target.value }))}
-              required placeholder="Tu nombre" />
+              required />
           </div>
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Email</label>
-            <input className="input" type="email" value={form.email}
+            <label htmlFor="registro-email" className="block text-sm text-gray-400 mb-1">Email</label>
+            <input id="registro-email" className="input" type="email" value={form.email}
               onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
               required placeholder="tu@email.com" />
           </div>
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Contraseña</label>
-            <input className="input" type="password" value={form.password}
+            <label htmlFor="registro-password" className="block text-sm text-gray-400 mb-1">Contraseña</label>
+            <input id="registro-password" className="input" type="password" value={form.password}
               onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
-              required placeholder="Mínimo 6 caracteres" />
+              required aria-describedby="registro-password-ayuda" />
+            <p id="registro-password-ayuda" className="text-xs text-gray-500 mt-1">Mínimo 6 caracteres</p>
           </div>
           {error && <p className="text-red-400 text-sm">{error}</p>}
           <button className="btn-primary w-full" disabled={loading}>

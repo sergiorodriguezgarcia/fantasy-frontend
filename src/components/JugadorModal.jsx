@@ -68,7 +68,7 @@ function BloqueClausula({ jugador, onPagada }) {
           </p>
           <div className="flex gap-2">
             <button onClick={pagar} disabled={pagando} className="btn-primary text-sm flex-1 bg-orange-600 hover:bg-orange-700">
-              {pagando ? 'Pagando...' : 'Confirmar clausulazo'}
+              {pagando ? 'Pagando…' : 'Confirmar clausulazo'}
             </button>
             <button onClick={() => setConfirmando(false)} className="btn-secondary text-sm">Cancelar</button>
           </div>
@@ -279,6 +279,7 @@ export default function JugadorModal({ idJugador, onClose, showOffer = true, onC
           )}
           <button
             onClick={onClose}
+            aria-label="Cerrar"
             className="text-gray-500 hover:text-white transition-colors text-xl leading-none ml-4 shrink-0"
           >
             ✕
@@ -375,7 +376,7 @@ export default function JugadorModal({ idJugador, onClose, showOffer = true, onC
                   ].map(({ label, value, color }) => (
                     <div key={label} className="bg-gray-800 rounded-lg py-2">
                       <p className="text-[11px] text-gray-500">{label}</p>
-                      <p className={`text-2xl font-extrabold tabular-nums leading-tight ${color}`}>{value}</p>
+                      <p className={`text-2xl font-bold tabular-nums leading-tight ${color}`}>{value}</p>
                     </div>
                   ))}
                 </div>

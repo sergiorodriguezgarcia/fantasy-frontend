@@ -32,8 +32,9 @@ export default function Login() {
         </h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Email</label>
+            <label htmlFor="login-email" className="block text-sm text-gray-400 mb-1">Email</label>
             <input
+              id="login-email"
               className="input"
               type="email"
               value={form.email}
@@ -44,12 +45,13 @@ export default function Login() {
           </div>
           <div>
             <div className="flex items-baseline justify-between mb-1">
-              <label className="block text-sm text-gray-400">Contraseña</label>
+              <label htmlFor="login-password" className="block text-sm text-gray-400">Contraseña</label>
               <Link to="/recuperar" className="text-xs text-brand-400 hover:underline">
                 ¿Has olvidado tu contraseña?
               </Link>
             </div>
             <input
+              id="login-password"
               className="input"
               type="password"
               value={form.password}

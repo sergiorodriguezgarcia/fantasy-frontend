@@ -320,12 +320,12 @@ export default function MiEquipo() {
           {/* Cierre de alineaciones */}
           {bloqueada ? (
             <div className="border rounded-lg px-3 py-2 text-sm bg-yellow-900/30 border-yellow-700 text-yellow-200">
-              🔒 Alineaciones cerradas: la jornada {cierre.jornada} ya ha empezado.
+              Alineaciones cerradas. La jornada {cierre.jornada} ya ha empezado.
               Podrás cambiar la alineación cuando se calcule.
             </div>
           ) : cierre.cierre && (
             <div className="border rounded-lg px-3 py-2 text-sm bg-gray-800/60 border-gray-700 text-gray-300">
-              ⏰ Las alineaciones de la jornada {cierre.jornada} se cierran el{' '}
+              Las alineaciones de la jornada {cierre.jornada} se cierran el{' '}
               <span className="font-semibold text-white">{formatCierre(cierre.cierre)}</span>
             </div>
           )}
@@ -426,7 +426,7 @@ export default function MiEquipo() {
                   : 'bg-gray-800 text-gray-600 cursor-not-allowed'
               }`}
             >
-              {bloqueada ? '🔒 Alineación cerrada' : guardando ? 'Guardando...' : 'Guardar alineación'}
+              {bloqueada ? 'Alineación cerrada' : guardando ? 'Guardando…' : 'Guardar alineación'}
             </button>
           </div>
 
@@ -474,7 +474,7 @@ export default function MiEquipo() {
 function HuecoCampo({ pos, x, y, jugador, esCapitan, onClick }) {
   const colocacion = {
     style: { left: `${x}%`, top: `${y}%` },
-    className: 'absolute -translate-x-1/2 -translate-y-1/2 w-[19%] max-w-[80px] flex flex-col items-center transition-all duration-500 ease-out',
+    className: 'absolute -translate-x-1/2 -translate-y-1/2 w-[19%] max-w-[80px] flex flex-col items-center transition-[left,top] duration-500 ease-out',
   };
 
   if (!jugador) {
@@ -614,7 +614,7 @@ function SeccionClausula({ jugador, saldo, onSubir }) {
               disabled={!valida || guardando}
               className="text-xs bg-orange-700 hover:bg-orange-600 text-white px-3 py-1.5 rounded disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {guardando ? 'Subiendo...' : `Pagar ${formatMoney(coste)}`}
+              {guardando ? 'Subiendo…' : `Pagar ${formatMoney(coste)}`}
             </button>
             <button
               onClick={() => { setEditando(false); setError(''); }}
@@ -660,7 +660,7 @@ function PanelCambio({ seleccion, alineacion, porId, banquillo, capitan, bloquea
                 : pos === 'ENT' ? 'Entrenador' : 'Suplente'}
             </span>
           </div>
-          <button onClick={onClose} className="text-gray-500 hover:text-white text-xl leading-none">✕</button>
+          <button onClick={onClose} aria-label="Cerrar" className="text-gray-500 hover:text-white text-xl leading-none">✕</button>
         </div>
 
         {/* Jugador seleccionado */}
@@ -683,14 +683,14 @@ function PanelCambio({ seleccion, alineacion, porId, banquillo, capitan, bloquea
 
             <div className="bg-gray-800/60 rounded-lg px-3 pt-2 pb-1">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[11px] uppercase tracking-wide text-gray-500">
+                <span className="text-xs text-gray-500">
                   {jugador.ultimas_jornadas?.length ? `Últimas ${jugador.ultimas_jornadas.length} jornadas` : 'Sin jornadas calculadas'}
                 </span>
                 <button
                   onClick={() => onVerFicha(jugador.id_jugador)}
                   className="text-xs font-semibold text-brand-400 hover:underline shrink-0"
                 >
-                  Ficha completa →
+                  Ficha completa
                 </button>
               </div>
               <PuntosGrafica jornadas={jugador.ultimas_jornadas ?? []} altura={90} />
@@ -753,12 +753,12 @@ function PanelCambio({ seleccion, alineacion, porId, banquillo, capitan, bloquea
               El entrenador no se alinea: suma 5 puntos si su equipo gana y 2 si empata, siempre que esté en tu plantilla.
             </p>
           ) : bloqueada ? (
-            <p className="text-sm text-gray-500">🔒 Alineaciones cerradas hasta que se calcule la jornada en juego.</p>
+            <p className="text-sm text-gray-500">Alineaciones cerradas hasta que se calcule la jornada en juego.</p>
           ) : !pos || !huecosPos.length ? (
             <p className="text-sm text-gray-500">Este jugador no tiene posición asignada y no puede alinearse.</p>
           ) : esHueco ? (
             <>
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">
+              <p className="text-xs font-semibold text-gray-400 mb-2">
                 {jugador ? 'Cambiar por' : 'Suplentes disponibles'}
               </p>
               {suplentesPos.length === 0 ? (
@@ -781,7 +781,7 @@ function PanelCambio({ seleccion, alineacion, porId, banquillo, capitan, bloquea
             </>
           ) : (
             <>
-              <p className="text-xs uppercase tracking-wide text-gray-500 mb-2">Sacar al campo en lugar de</p>
+              <p className="text-xs font-semibold text-gray-400 mb-2">Sacar al campo en lugar de</p>
               <ul className="space-y-1">
                 {huecosPos.map((id, idx) => (
                   id ? (
@@ -829,15 +829,15 @@ function ResumenPuntos({ jugador }) {
     <div className="grid grid-cols-3 gap-2 text-center">
       <div className="bg-gray-800 rounded-lg py-2">
         <p className="text-[11px] text-gray-500">Puntos totales</p>
-        <p className={`text-2xl font-extrabold tabular-nums leading-tight ${color(total)}`}>{total}</p>
+        <p className={`text-2xl font-bold tabular-nums leading-tight ${color(total)}`}>{total}</p>
       </div>
       <div className="bg-gray-800 rounded-lg py-2">
         <p className="text-[11px] text-gray-500">{ultima ? `Jornada ${ultima.jornada}` : 'Última jornada'}</p>
-        <p className={`text-2xl font-extrabold tabular-nums leading-tight ${color(ultima?.puntos)}`}>{signo(ultima?.puntos)}</p>
+        <p className={`text-2xl font-bold tabular-nums leading-tight ${color(ultima?.puntos)}`}>{signo(ultima?.puntos)}</p>
       </div>
       <div className="bg-gray-800 rounded-lg py-2">
         <p className="text-[11px] text-gray-500">Media últimas</p>
-        <p className="text-2xl font-extrabold tabular-nums leading-tight text-gray-200">{media}</p>
+        <p className="text-2xl font-bold tabular-nums leading-tight text-gray-200">{media}</p>
       </div>
     </div>
   );

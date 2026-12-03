@@ -438,7 +438,7 @@ export default function AdminPartidos() {
           <label className="text-sm font-semibold text-gray-300">Jornada</label>
           <select className="input text-sm" value={idJornada}
             onChange={e => setIdJornada(e.target.value)} required>
-            <option value="">— Selecciona jornada —</option>
+            <option value="">Selecciona jornada</option>
             {jornadas.map(j => (
               <option key={j.id} value={j.id}>Jornada {j.numero} ({j.estado})</option>
             ))}
@@ -448,7 +448,7 @@ export default function AdminPartidos() {
         {/* Partidos ya registrados en la jornada */}
         {partidosJornada.length > 0 && (
           <div className="card space-y-2">
-            <p className="text-sm font-semibold text-gray-300">Partidos registrados — pulsa para editar</p>
+            <p className="text-sm font-semibold text-gray-300">Partidos registrados</p>
             {partidosJornada.map(p => (
               <div key={p.id} className="flex items-center gap-2">
                 <button
@@ -458,7 +458,7 @@ export default function AdminPartidos() {
                 >
                   <span className="text-sm truncate">{p.nombre_local} vs {p.nombre_visitante}</span>
                   <span className="text-xs text-gray-400 ml-2 shrink-0">
-                    {p.goles_local ?? '?'} — {p.goles_visitante ?? '?'}
+                    {p.goles_local ?? '?'}–{p.goles_visitante ?? '?'}
                   </span>
                 </button>
                 <button
@@ -474,6 +474,7 @@ export default function AdminPartidos() {
                   }}
                   className="shrink-0 px-2 py-2 rounded-lg bg-red-900/40 text-red-400 hover:bg-red-900/70 text-xs border border-red-800"
                   title="Eliminar partido"
+                  aria-label="Eliminar partido"
                 >
                   ✕
                 </button>
@@ -491,7 +492,7 @@ export default function AdminPartidos() {
               <p className="text-xs text-gray-500 mb-1">Local</p>
               <select className="input text-sm" value={idLocal}
                 onChange={e => { editModeRef.current = null; setJugLocal([]); setJugVisit([]); setIdLocal(e.target.value); }} required>
-                <option value="">— Local —</option>
+                <option value="">Elige equipo</option>
                 {equipos.map(eq => (
                   <option key={eq.id} value={eq.id} disabled={eq.id === parseInt(idVisitante)}>
                     {eq.nombre}
@@ -503,7 +504,7 @@ export default function AdminPartidos() {
               <p className="text-xs text-gray-500 mb-1">Visitante</p>
               <select className="input text-sm" value={idVisitante}
                 onChange={e => { editModeRef.current = null; setJugLocal([]); setJugVisit([]); setIdVisitante(e.target.value); }} required>
-                <option value="">— Visitante —</option>
+                <option value="">Elige equipo</option>
                 {equipos.map(eq => (
                   <option key={eq.id} value={eq.id} disabled={eq.id === parseInt(idLocal)}>
                     {eq.nombre}
@@ -519,14 +520,16 @@ export default function AdminPartidos() {
               type="number" min="0" max="20"
               className="input text-center text-xl font-bold w-16"
               placeholder="0"
+              aria-label="Goles del local"
               value={golesLocal}
               onChange={e => setGolesLocal(e.target.value)}
             />
-            <span className="text-gray-500 font-bold">—</span>
+            <span className="text-gray-500 font-bold">–</span>
             <input
               type="number" min="0" max="20"
               className="input text-center text-xl font-bold w-16"
               placeholder="0"
+              aria-label="Goles del visitante"
               value={golesVisitante}
               onChange={e => setGolesVisitante(e.target.value)}
             />
@@ -565,7 +568,7 @@ export default function AdminPartidos() {
               : 'bg-gray-800 text-gray-600 cursor-not-allowed'
           }`}
         >
-          {enviando ? 'Guardando…' : cargandoJug ? 'Cargando jugadores…' : '💾 Guardar partido'}
+          {enviando ? 'Guardando…' : cargandoJug ? 'Cargando jugadores…' : 'Guardar partido'}
         </button>
       </form>
     </div>

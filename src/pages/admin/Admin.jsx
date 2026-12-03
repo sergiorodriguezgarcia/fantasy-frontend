@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import { api } from '../../lib/api';
 
 const SECCIONES = [
-  { to: '/admin/usuarios',   icon: '👥', label: 'Usuarios',    desc: 'Gestionar cuentas y roles' },
-  { to: '/admin/equipos',    icon: '🏟️', label: 'Equipos',     desc: 'Gestionar equipos reales' },
-  { to: '/admin/jugadores',  icon: '👤', label: 'Jugadores',   desc: 'Gestionar catálogo y posiciones' },
-  { to: '/admin/jornadas',   icon: '📅', label: 'Jornadas',    desc: 'Crear, abrir, cerrar y calcular' },
-  { to: '/admin/partidos',   icon: '⚽', label: 'Partidos',    desc: 'Introducir estadísticas manualmente' },
-  { to: '/admin/clausulas',  icon: '📋', label: 'Cláusulas',   desc: 'Historial de clausulazos' },
+  { to: '/admin/usuarios',   label: 'Usuarios' },
+  { to: '/admin/equipos',    label: 'Equipos' },
+  { to: '/admin/jugadores',  label: 'Jugadores' },
+  { to: '/admin/jornadas',   label: 'Jornadas',    desc: 'Crear, abrir, cerrar y calcular' },
+  { to: '/admin/partidos',   label: 'Partidos',    desc: 'Introducir estadísticas manualmente' },
+  { to: '/admin/clausulas',  label: 'Cláusulas' },
 ];
 
 export default function Admin() {
@@ -34,10 +34,7 @@ export default function Admin() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2">
-        <span className="text-yellow-400 text-2xl">⚙️</span>
-        <h1 className="font-bold text-xl">Panel de Administración</h1>
-      </div>
+      <h1 className="font-bold text-xl">Panel de administración</h1>
 
       {/* Acciones rápidas */}
       <div className="card space-y-2">
@@ -48,7 +45,7 @@ export default function Admin() {
             disabled={abriendo}
             className="btn-primary text-sm px-4 py-2 disabled:opacity-50"
           >
-            {abriendo ? 'Abriendo...' : 'Abrir ventana de mercado'}
+            {abriendo ? 'Abriendo…' : 'Abrir ventana de mercado'}
           </button>
           {msgVentana && <p className="text-sm text-gray-300">{msgVentana}</p>}
         </div>
@@ -56,12 +53,9 @@ export default function Admin() {
 
       <div className="grid grid-cols-1 gap-3">
         {SECCIONES.map(s => (
-          <Link key={s.to} to={s.to} className="card hover:border-brand-700 transition-colors flex items-center gap-4">
-            <span className="text-3xl">{s.icon}</span>
-            <div>
-              <p className="font-bold">{s.label}</p>
-              <p className="text-sm text-gray-400">{s.desc}</p>
-            </div>
+          <Link key={s.to} to={s.to} className="card hover:border-brand-700 transition-colors">
+            <p className="font-bold">{s.label}</p>
+            {s.desc && <p className="text-sm text-gray-400">{s.desc}</p>}
           </Link>
         ))}
       </div>

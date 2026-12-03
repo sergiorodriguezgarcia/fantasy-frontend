@@ -77,12 +77,21 @@ export default function AdminJornadas() {
       <form onSubmit={crearJornada} className="card space-y-3">
         <h2 className="font-semibold text-gray-300">Nueva jornada</h2>
         <div className="flex gap-2">
-          <input className="input text-sm w-24" type="number" placeholder="Nº" min="1"
-            value={nueva.numero} onChange={e => setNueva(f => ({ ...f, numero: e.target.value }))} required />
-          <input className="input text-sm" type="date"
-            value={nueva.fecha_inicio} onChange={e => setNueva(f => ({ ...f, fecha_inicio: e.target.value }))} />
-          <input className="input text-sm" type="date"
-            value={nueva.fecha_fin} onChange={e => setNueva(f => ({ ...f, fecha_fin: e.target.value }))} />
+          <div className="w-24 shrink-0">
+            <label htmlFor="jornada-numero" className="block text-xs text-gray-400 mb-1">Número</label>
+            <input id="jornada-numero" className="input text-sm" type="number" min="1"
+              value={nueva.numero} onChange={e => setNueva(f => ({ ...f, numero: e.target.value }))} required />
+          </div>
+          <div className="flex-1">
+            <label htmlFor="jornada-inicio" className="block text-xs text-gray-400 mb-1">Inicio</label>
+            <input id="jornada-inicio" className="input text-sm" type="date"
+              value={nueva.fecha_inicio} onChange={e => setNueva(f => ({ ...f, fecha_inicio: e.target.value }))} />
+          </div>
+          <div className="flex-1">
+            <label htmlFor="jornada-fin" className="block text-xs text-gray-400 mb-1">Fin</label>
+            <input id="jornada-fin" className="input text-sm" type="date"
+              value={nueva.fecha_fin} onChange={e => setNueva(f => ({ ...f, fecha_fin: e.target.value }))} />
+          </div>
         </div>
         <button className="btn-primary text-sm">Crear</button>
       </form>
@@ -109,14 +118,14 @@ export default function AdminJornadas() {
                   onClick={() => navigate(`/admin/partidos?jornada=${j.id}`)}
                   className="btn-primary text-xs py-1 px-3"
                 >
-                  📋 Partidos
+                  Partidos
                 </button>
                 <button
                   onClick={() => verPreview(j.id)}
                   disabled={cargandoPreview === j.id}
                   className="btn-secondary text-xs py-1 px-3"
                 >
-                  {cargandoPreview === j.id ? 'Cargando…' : preview?.idJornada === j.id ? '▲ Ocultar puntos' : '👁 Ver puntos'}
+                  {cargandoPreview === j.id ? 'Cargando…' : preview?.idJornada === j.id ? 'Ocultar puntos' : 'Ver puntos'}
                 </button>
                 {ESTADOS.filter(e => e !== j.estado).map(e => (
                   <button key={e} onClick={() => cambiarEstado(j.id, e)}
@@ -130,7 +139,7 @@ export default function AdminJornadas() {
                     disabled={calculando === j.id}
                     className="btn-primary text-xs py-1 px-3"
                   >
-                    {calculando === j.id ? 'Calculando…' : '⚡ Calcular puntos'}
+                    {calculando === j.id ? 'Calculando…' : 'Calcular puntos'}
                   </button>
                 )}
               </div>
@@ -138,7 +147,7 @@ export default function AdminJornadas() {
               {preview?.idJornada === j.id && (
                 <div className="mt-2 border-t border-gray-700 pt-3 space-y-1">
                   <p className="text-xs font-semibold text-gray-400 mb-2">
-                    Puntuaciones provisionales — {preview.datos.length} jugadores con estadísticas
+                    Puntuaciones provisionales ({preview.datos.length} jugadores con estadísticas)
                   </p>
                   {preview.datos.length === 0 ? (
                     <p className="text-xs text-gray-600">No hay estadísticas registradas aún.</p>

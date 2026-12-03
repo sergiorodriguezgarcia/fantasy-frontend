@@ -336,11 +336,12 @@ export default function Mercado() {
             </select>
             <input
               className="input text-sm"
-              placeholder="Buscar nombre..."
+              placeholder="Buscar nombre…"
+              aria-label="Buscar por nombre"
               value={filtros.nombre}
               onChange={e => setFiltros(f => ({ ...f, nombre: e.target.value }))}
             />
-            <button onClick={cargarJugadores} className="btn-secondary text-sm px-3">🔍</button>
+            <button onClick={cargarJugadores} aria-label="Buscar" className="btn-secondary text-sm px-3">🔍</button>
           </div>
           <label className="flex items-center gap-2 text-sm text-gray-400 cursor-pointer">
             <input

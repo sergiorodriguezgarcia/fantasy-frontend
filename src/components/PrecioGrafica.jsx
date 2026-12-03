@@ -42,7 +42,7 @@ export default function PrecioGrafica({ puntos }) {
         {/* Rejilla y eje Y */}
         {marcasY.map(v => (
           <g key={v}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} className="stroke-gray-700" strokeDasharray="3 3" />
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} className="stroke-gray-800" strokeWidth="1" />
             <text x={PAD.left - 6} y={y(v) + 3} textAnchor="end" className="fill-gray-500" fontSize="9">
               {formatMoney(v)}
             </text>

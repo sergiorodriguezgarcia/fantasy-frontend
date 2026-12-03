@@ -45,7 +45,7 @@ export default function Inicio() {
   return (
     <div className="space-y-4">
       {/* Hero card */}
-      <div className="card bg-gradient-to-br from-brand-900/40 to-gray-900">
+      <div className="card bg-brand-950">
         <p className="text-gray-400 text-sm">Hola, {user?.nombre}</p>
         <p className="text-2xl font-bold mt-1">{miEquipo?.nombre ?? 'Mi equipo'}</p>
         <div className="flex gap-6 mt-3 text-sm">
@@ -70,7 +70,7 @@ export default function Inicio() {
         </div>
         {jornada && (
           <Link to="/jornada" className="text-brand-400 text-sm mt-3 block hover:underline">
-            Puntuaciones de la jornada {jornada.numero} →
+            Puntuaciones de la jornada {jornada.numero}
           </Link>
         )}
       </div>

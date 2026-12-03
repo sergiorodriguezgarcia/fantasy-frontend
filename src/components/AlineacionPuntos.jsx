@@ -11,7 +11,7 @@ export default function AlineacionPuntos({ alineacion, onVerFicha }) {
   if (!alineacion?.campo?.length) {
     return (
       <div className="card text-center py-6">
-        <p className="text-sm text-gray-400">Sin alineación esta jornada: el equipo no puntuó</p>
+        <p className="text-sm text-gray-400">Sin alineación esta jornada. El equipo no puntuó.</p>
       </div>
     );
   }

@@ -57,8 +57,9 @@ export default function RestablecerPassword() {
                 value={form.password}
                 onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
                 required
-                placeholder="Mínimo 6 caracteres"
+                aria-describedby="nueva-password-ayuda"
               />
+              <p id="nueva-password-ayuda" className="text-xs text-gray-500 mt-1">Mínimo 6 caracteres</p>
             </div>
             <div>
               <label htmlFor="repetir-password" className="block text-sm text-gray-400 mb-1">Repite la contraseña</label>

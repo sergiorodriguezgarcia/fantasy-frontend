@@ -16,10 +16,7 @@ export default function ClasificacionLiga({ filas }) {
 
   return (
     <div className="card">
-      <div className="mb-3">
-        <p className="text-gray-400 text-xs uppercase tracking-wide">Liga AsturFútbol</p>
-        <p className="font-bold">Clasificación</p>
-      </div>
+      <p className="font-bold mb-3">Clasificación de la liga</p>
 
       <ul className="divide-y divide-gray-800 text-sm">
         {filas.map(f => {
