@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /restablecer
+Disallow: /recuperar
+
+Sitemap: https://fantasy-asturfutbol.vercel.app/sitemap.xml
