@@ -4,7 +4,6 @@ import Layout from './components/Layout';
 import Spinner from './components/Spinner';
 
 import Login from './pages/Login';
-import Registro from './pages/Registro';
 import RecuperarPassword from './pages/RecuperarPassword';
 import RestablecerPassword from './pages/RestablecerPassword';
 import Inicio from './pages/Inicio';
@@ -52,7 +51,8 @@ export default function App() {
       <Routes>
         {/* Rutas públicas */}
         <Route path="/login" element={<PublicOnly><Login /></PublicOnly>} />
-        <Route path="/registro" element={<PublicOnly><Registro /></PublicOnly>} />
+        {/* Registro cerrado: para reabrirlo, volver a <PublicOnly><Registro /></PublicOnly> */}
+        <Route path="/registro" element={<Navigate to="/login" replace />} />
         <Route path="/recuperar" element={<PublicOnly><RecuperarPassword /></PublicOnly>} />
         {/* Sin PublicOnly: el enlace del correo tiene que funcionar aunque haya una sesión abierta */}
         <Route path="/restablecer" element={<RestablecerPassword />} />

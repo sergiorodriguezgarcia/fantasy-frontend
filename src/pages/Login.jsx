@@ -65,12 +65,6 @@ export default function Login() {
             {loading ? 'Entrando…' : 'Iniciar sesión'}
           </button>
         </form>
-        <p className="text-center text-sm text-gray-500 mt-4">
-          ¿No tienes cuenta?{' '}
-          <Link to="/registro" className="text-brand-400 hover:underline">
-            Regístrate
-          </Link>
-        </p>
       </div>
     </div>
   );
